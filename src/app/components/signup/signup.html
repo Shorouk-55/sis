@@ -1,0 +1,45 @@
+<section class="bg-gray-50">
+    <div class="container mx-auto h-screen flex items-center justify-center">
+        <div class="grid grid-cols-1 md:grid-cols-2  w-[95%] shadow-2xl mx-auto my-auto bg-white rounded-2xl">
+            <div class="col-span-1 py-7 px-5 order-2 md:order-2">
+                <div class=" mb-8">
+                    <h2 class="text-3xl font-bold mb-2">create account</h2>
+                    <p>join to our smart infrastructure network</p>
+                </div>
+                <form class="my-3" [formGroup]="signupForm" (ngSubmit)="signup()">
+                    <app-input [control]="signupForm.get('name')" [typeInput]="'text'" [idInput]="'name'"
+                        [labelInput]="'name'"></app-input>
+                    <app-input [control]="signupForm.get('email')" [typeInput]="'email'" [idInput]="'email'"
+                        [labelInput]="'email'"></app-input>
+                    <app-input [control]="signupForm.get('password')" [typeInput]="'password'" [idInput]="'password'"
+                        [labelInput]="'password'"></app-input>
+                    <app-input [control]="signupForm.get('rePassword')" [typeInput]="'password'"
+                        [idInput]="'rePassword'" [labelInput]="'rePassword'"></app-input>
+                    <app-input [control]="signupForm.get('phone')" [typeInput]="'tel'" [idInput]="'phone'"
+                        [labelInput]="'phone'"></app-input>
+                    <button class="w-full capitalize bg-green-900 text-white rounded-xl py-2 cursor-pointer">sign
+                        up</button>
+                </form>
+                @if(flag){
+                <div class="w-full capitalize bg-green-500 text-white rounded-xl py-2 text-center cursor-pointer"
+                    (click)="flagzero()">
+                    {{mes}}
+                </div>
+                }
+                <hr class="text-gray-500 opacity-10">
+                <p class="text-gray-700 text-sm mt-2 text-center">Already have account?
+                    <a routerLink="/login" class="font-bold cursor-pointer">sign in above</a>
+                </p>
+            </div>
+            <div
+                class="col-span-1 order-1 md:order-2 text-center rounded-b-xl md:rounded-b-none m-2 md:m-0 flex flex-col justify-between text-white bg-green-900 py-3 px-2 md:py-7 md:px-5  md:rounded-r-xl">
+                <div class="mb-8">
+                    <h1 class="capitalize text-2xl font-bold md:text-4xl md:font-extrabold">smart infrastructure system
+                    </h1>
+                    <p>join us</p>
+                </div>
+                <img class="rounded-xl mt-5" src="/images/WhatsApp Image 2025-10-18 at 23.08.52_9a915f00.jpg" alt="">
+            </div>
+        </div>
+    </div>
+</section>

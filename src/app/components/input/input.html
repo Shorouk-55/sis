@@ -1,0 +1,14 @@
+<div class="mb-5">
+    <p-floatlabel variant="on">
+        <input class="w-full" pInputText [type]="typeInput()" [formControl]="control()" [id]="idInput()"
+            autocomplete="off" />
+        <label [for]="idInput()">{{labelInput()}}</label>
+    </p-floatlabel>
+
+    @if (control().errors && control().touched) {
+    @if (control().hasError('required')) {
+    <p-message size="small" severity="error" variant="simple">this field is required</p-message>
+    }
+
+    }
+</div>
